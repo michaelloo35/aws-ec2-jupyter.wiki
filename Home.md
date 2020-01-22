@@ -89,23 +89,19 @@ After doing that, you can smash the "Launch instances" button. Go back to Instan
 
 ***
 
-## Connect to your instance
-
-* Step 1
-In Instances subsection select your running instance and find and copy its public IP or domain either should work.
+## Connecting to your instance
+In Instances subsection select your running instance and find and copy its public IP or domain, either should work.
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/instance-public-ip.png" height="80%" width="80%">
 
 Then proceed to your terminal window and type following command:
 
-{} -> placeholders that should be replaced with your data
+_{} -> placeholders that should be replaced with your data_
 
 `ssh ec2-user@{your-instance-public-ip} -i {path-to-your-instance-key-pair-file}aws-ec2-jupyter.pem`
-
 You may be prompted with the following message:
 
-`The authenticity of host '54.93.246.186 (54.93.246.186)' can't be established.
-
+`The authenticity of host xx.xx.xx.xx can not be established.
 ECDSA key fingerprint is SHA256:{SECRET}.
 Are you sure you want to continue connecting (yes/no)?`
 
@@ -119,30 +115,34 @@ In this case you will need to narrow permissions of your key-pair with following
 
 `chmod 400 {path-to-your-instance-keyp-pair-file}/aws-ec2-jupyter.pem`
 
-and then try connecting again.
+And try connecting again.
+
 After a successful connection you will see IP of your instance at the beginning of the line in your terminal like this:
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/ssh-instance.png" height="80%" width="80%">
 
-Now you are connected to the instance and can type commands.
+Now you are connected to the instance and can start typing.
 
-## Setting up jupyter on the server
+## Set up jupyter on the instance
 
-# Installing conda
+# Install conda
 In order to install jupyter-notebook you will need to install first Conda (Package, dependency and environment management).
 
 First, Navigate to [miniconda downloads website](https://docs.conda.io/en/latest/miniconda.html)
 Choose the latest 64-bit linux Conda installer and copy the url.
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/conda-url.png" height="80%" width="80%">
+
 Now get back to the terminal connected to your instance, in case of timeout (your terminal became frozen) reconnect to your instance using ssh command from earlier and execute the following commands:
 
 `wget {replace with url to installer}
 chmod +x ./Miniconda3-latest-Linux-x86_64.sh
 ./Miniconda3-latest-Linux-x86_64.sh`
 
-Now the installation process should start, you might need to type yes several times when requested.
+Now the installation process should start, you might need to type yes several times if requested.
+
 After installation completes conda will be added automatically to your path variable but you still have to refresh your terminal to use the conda command. You can do that by typing:
+
 `source ~/.bash_profile`
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/conda.png" height="80%" width="80%">
@@ -180,12 +180,13 @@ Last but not least use this command to start jupyter-notebook:
 
 # Congratulations
 Now you are running jupyter-notebook securely in a cloud.
+
 You can connect to it with your browser of choice by typing 
 
 `http://{your-instance-public-ip}`
 in your browser address bar.
 
-<img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/jupyter-browser.png" height="80%" width="80%">
+<img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/browser-jupyter.png" height="80%" width="80%">
 
 
 
