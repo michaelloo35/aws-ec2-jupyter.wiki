@@ -15,6 +15,61 @@ I will go with Frankfurt or in other words eu-central-1
 
 ***
 
-## setting up a server
+## Configure and start up a server
+
+* First, head over to EC2 section in AWS management console
+
+<img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/management-console-ec2.png" height="40%" width="40%">
+
+* Then scroll-down and smash that **launch instance** button.
+ 
+_In a cloud environment, you do not have direct access to physical servers instead you operate on abstraction provided by cloud providers in case of AWS those are called **instances**._
+
+* Now you will proceed to the configuration of your instance it consists of 7 steps:
+
+* Step 1: Choosing an AMI.
+AMI(Amazon Machine Image) - it's like a template from which your instance will be created i.e. an operating system and any pre-installed additional software.  
+
+In this tutorial we will choose the first one, it should be the latest AMI prepared by AWS but it is possible to create your own AMI if you wish to do so.
+
+* Step 2: Choose an instance type.
+Here you can decide how "powerful" you instance will be and whether the underlying hardware should be optimized for specific kind of computation, for example, you could choose GPU optimized instance type for bitcoin mining.
+[You can read more about instance types here](https://aws.amazon.com/ec2/instance-types/)
+
+For sake of this tutorial choose general purpose t2.micro type that is included in free-tier.
+
+* Step 3: Configure instance
+Here you can manage some advanced configuration for your instance that will be not necessary for this tutorial so please proceed to next step by clicking "Next Add Storage" button.
+
+* Step 4: Add Storage
+EBS (Elastic Block Storage) - is an AWS abstraction for the underlying storage devices. There are two main parameters of EBS volume(size) and type([more about EBS types](https://docs.aws.amazon.com/AWSEC2/latest/WindowsGuide/ebs-volume-types.html)).
+
+For volume, I would recommend choosing here any number between 8GB and 30GB(this is the maximum to stay within free tier). 
+I will go with 24GB.
+
+* Step 5: Add Tags
+We can skip that one so click "Next: Configure Security Group" and proceed to the next step.
+
+* Step 6: Configure Security Group
+Security groups are AWS abstraction for a firewall. They allow you to control inbound and outbound network traffic on your instance. They are key elements in your instance's security.
+
+Choose to create a new security group here.
+Set the security group name to "aws-ec2-jupyter" and the description of your choice.
+Add two security group rules like in the picture below.
+The first one called "SSH" will allow connecting to your instance through terminal window from the internet.
+You should specify the source as your ip address with a mask of 32 bits for security reasons.
+[You can check your ip here](https://www.whatismyip.com/)
+
+The second will open port 80 through which your notebook will be exposed to the world.
+
+After that click "Review and launch".
+
+* Step 7: Review and launch
+here you can review your configuration and then proceed and click "Launch".
+You will be prompted with key-pair box here. Choose create new key-pair and download it. Keep this file secret and do not share it with anyone. It will you allow to securely connect to your instance.
+
+So the second layer of security here, the first one is a security group that will allow you to reach the instance only from your IP and second one - key-pair that allows AWS to confirm your identity when connecting to the instance.
+
+After that, you can smash the "Launch instances" button. Now go back to EC2 section and wait until your instance's state will change to running and both status check will be passed
 
 ***
