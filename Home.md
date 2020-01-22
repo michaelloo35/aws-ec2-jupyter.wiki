@@ -154,3 +154,31 @@ Then you can verify that conda was installed properly with:
 Having conda you can proceed and install jupyter notebook on your instance with the following command:
 
 `conda install -c conda-forge notebook`
+
+# Running Jupyter on the instance
+First to make access through browser more convenient forward all traffic from (previously exposed) http port 80 to jupyter's default port 8888 with command: 
+
+`sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8888`
+
+**IMPORTANT**
+Since python is a powerful language you should protect your notebook with password. To do that type:
+
+`jupyter-notebook password`
+and type an appropriate password ( I recommand LastPass for generating good passwords )
+
+Last but not least use this command to start jupyter-notebook:
+
+`jupyter-notebook --no-browser --ip=0.0.0.0`
+
+# Congratulations
+Now you are running jupyter-notebook securely in a cloud.
+You can connect to it with your browser of choice by typing 
+
+`http://{your-instance-public-ip}`
+in your browser address bar.
+
+
+
+
+
+
