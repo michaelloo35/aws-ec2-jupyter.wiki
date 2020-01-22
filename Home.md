@@ -85,5 +85,43 @@ After that, you can smash the "Launch instances" button. Now go back to EC2 sect
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/running-instance.png" height="80%" width="80%">
 
-
 ***
+
+## Connect to your instance
+
+* Step 1
+In Instances subsection select your running instance and find and copy its public IP or domain either should work.
+
+<img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/instance-public-ip.png" height="80%" width="80%">
+
+Then proceed to your terminal window and type following command:
+
+{} -> placeholders that should be replaced with your data
+
+`ssh ec2-user@{your-instance-public-ip} -i {path-to-your-instance-key-pair-file}aws-ec2-jupyter.pem`
+
+You may be prompted with the following message:
+
+`The authenticity of host '54.93.246.186 (54.93.246.186)' can't be established.
+
+ECDSA key fingerprint is SHA256:{SECRET}.
+Are you sure you want to continue connecting (yes/no)?`
+
+If so type yes.
+You may also be prompted with a warning message like:
+
+`WARNING: UNPROTECTED PRIVATE KEY FILE!
+Permissions 0644 for '/Users/admin/Downloads/aws-ec2-jupyter.pem' are too open.`
+
+In this case you will need to narrow permissions of your key-pair with following command:
+
+`chmod 400 {path-to-your-instance-keyp-pair-file}/aws-ec2-jupyter.pem`
+
+and then try connecting again.
+After a successful connection you will see IP of your instance at the beginning of the line in your terminal like this:
+
+<img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/ssh-instance.png" height="80%" width="80%">
+
+Now you are connected to the instance and can type commands.
+
+## Setting up jupyter on the server
