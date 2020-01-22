@@ -125,3 +125,32 @@ After a successful connection you will see IP of your instance at the beginning 
 Now you are connected to the instance and can type commands.
 
 ## Setting up jupyter on the server
+
+# Installing conda
+In order to install jupyter-notebook you will need to install first Conda (Package, dependency and environment management).
+
+Navigate to [miniconda downloads website](https://docs.conda.io/en/latest/miniconda.html)
+Choose the latest 64-bit linux Conda installer and copy the url.
+
+Now get back to the terminal connected to your instance, in case of timeout (your terminal becomes frozen) reconnect to your instance using ssh command from earlier.
+Execute the following commands:
+
+`
+wget {replace with url to installer}
+chmod +x ./Miniconda3-latest-Linux-x86_64.sh
+./Miniconda3-latest-Linux-x86_64.sh
+`
+
+Now the installation process should start, you might need to type yes several times when requested.
+After installation completes conda will be added automatically to your path variable but you still have to refresh your terminal to use the conda command. You can do that by typing:
+
+`source ~/.bash_profile`
+
+Then you can verify that conda was installed properly with:
+
+`conda --version`
+
+# Installing notebook
+Having conda you can proceed and install jupyter notebook on your instance with the following command:
+
+`conda install -c conda-forge notebook`
