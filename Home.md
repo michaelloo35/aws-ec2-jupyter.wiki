@@ -77,9 +77,9 @@ After that click "Review and launch".
 # Step 7: Review and launch
 Now, review your configuration and proceed by clicking "Launch".
 
-You will be prompted with the key-pair box here. Choose to create a new key-pair and download it. **Keep this file secret and do not share it with anyone.
+You will be prompted with the key-pair box here. Choose to create a new key-pair and download it. **Keep this file secret and do not share it with anyone.**
 
-This is the second layer of security, the first is a security group. It will you allow AWS to confirm your identity and securely connect to your instance.**
+This is the second layer of security, the first is a security group. It will you allow AWS to confirm your identity and securely connect to your instance.
 
 <img src="https://aws-ec2-jupyter.s3.eu-central-1.amazonaws.com/launch-keypair.png" height="80%" width="80%">
 
